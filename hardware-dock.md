@@ -13,6 +13,8 @@ The YIO dock has an USB-C connector and works with power supplies adhering to th
 ### IR capabilities
 There are 4 IR LEDs and one IR receiver on the top of the dock. There is a headphone jack for connecting IR extenders. This jack is connected in parallel with the 4 IR LEDs and also has a 51 ohm resistor.
 
+RAW and Pronto code formats are supported for IR sending.
+
 ### Explanation of dock light
 
 ##### During setup
@@ -31,5 +33,3 @@ There are 4 IR LEDs and one IR receiver on the top of the dock. There is a headp
 | Battery charging      | Pulsing                   |
 | Battery fully charged | Constant light            |
 | Otherwise             | No light                  |
-
-RAW and Pronto code formats are supported for IR sending.
