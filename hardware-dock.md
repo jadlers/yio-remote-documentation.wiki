@@ -33,3 +33,50 @@ RAW and Pronto code formats are supported for IR sending.
 | Battery charging      | Pulsing                   |
 | Battery fully charged | Constant light            |
 | Otherwise             | No light                  |
+
+### Update firmware
+
+Download the firmware from:
+[github.com/YIO-Remote/dock-software/releases](https://github.com/YIO-Remote/dock-software/releases)
+
+Extract the zip file and navigate to the directory. Run the following command:
+
+`curl -F "file=@firmware.bin" http://yio-dock-something.local/update`
+
+Of course **replace** the address with the IP address or hostname of your YIO
+dock.  You will see the dock LED blink during the update process.
+
+It might happen that the dock forgets the WiFi credentials. In this case you
+need to send them over via Bluetooth. The WiFi access point was removed due to
+stability issues.
+
+Connect to the dock via Bluetooth and send the following `json` via the
+Bluetooth serial interface:
+
+```json
+{ 
+  "ssid": "your_ssid",
+  "password": "your_wifi_password"
+}
+```
+
+After this the dock should connect to your network again.
+
+#### Send WiFi credentials over Bluetooth (Mac)
+
+You can connect to the dock from your Mac via Bluetooth. Go to System
+preferences/Bluetooth and wait for the dock to show up. For best results make
+sure the dock is close to your Mac, *the closer the better*. It might take a
+couple of minutes to show up. If it won’t show up, you can try the following:
+
+1. Click in the area where devices should show up
+2. Turn Bluetooth off/on on your Mac
+3. Go back to System preferences main menu and then enter Bluetooth settings
+	 again
+
+When it’s there, click on connect. After this a device should show up in
+`/dev/`. After that you can just echo to that device:
+
+`echo "{\"ssid\":\"your_ssid\", \"password\":\"your_password\"}" > /dev/cu.YIO-something`
+
+Don’t forget to escape the `"` as it’s shown above.
